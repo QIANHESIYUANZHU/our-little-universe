@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN" class="is-locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4f4">
+  <meta name="description" content="一份写给宝宝的第一个月纪念礼物。星星小王子与月亮小公主的童话旅程。">
+  <title>月亮邮局 · To My Favorite Person</title>
+  <link rel="preload" as="image" href="../shared/assets/characters/holding-hands.webp">
+  <link rel="preload" as="image" href="../shared/assets/characters/moon-hug.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="music.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="is-locked">
+  <div class="password-gate" id="password-gate">
+    <div class="password-gate-backdrop" aria-hidden="true"></div>
+    <span class="password-orbit password-orbit-one" aria-hidden="true"></span>
+    <span class="password-orbit password-orbit-two" aria-hidden="true"></span>
+    <section class="password-card" id="password-card" role="dialog" aria-modal="true" aria-labelledby="password-title" aria-describedby="password-description">
+      <span class="password-card-star password-card-star-left" aria-hidden="true">✦</span>
+      <span class="password-card-star password-card-star-right" aria-hidden="true">✧</span>
+      <p class="password-kicker"><span></span> A LITTLE SECRET FOR YOU <span></span></p>
+      <div class="password-seal" aria-hidden="true"><span>♡</span></div>
+      <h1 id="password-title">先对上我们的<br><em>小小暗号</em></h1>
+      <p class="password-description" id="password-description">这封信只留给宝宝一个人。<br>输入我们在一起的那一天，月亮邮局才会打开。</p>
+      <form class="password-form" id="password-form" novalidate>
+        <label for="password-input">四位数字密码</label>
+        <div class="password-field">
+          <input id="password-input" name="password" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="· · · ·" aria-describedby="password-message password-hint">
+          <span aria-hidden="true">✦</span>
+        </div>
+        <button class="password-submit" id="password-submit" type="submit">打开这封信 <span aria-hidden="true">→</span></button>
+        <p class="password-message" id="password-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="password-hint" id="password-hint"><span aria-hidden="true">✦</span> 提示：我们在一起的那一天 <span aria-hidden="true">✦</span></p>
+    </section>
+  </div>
+
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="topbar" aria-hidden="true" inert>
+    <a class="brand" href="#home" aria-label="回到首页"><span class="brand-star">✦</span> 月亮邮局</a>
+    <div class="top-right">
+      <span class="top-caption">OUR FIRST MONTH</span>
+      <button class="sound-button" id="sound-toggle" type="button" aria-label="开启背景音乐" aria-pressed="false">♪</button>
+    </div>
+    <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+  </header>
+
+  <main id="story" aria-hidden="true" inert>
+    <!-- 00 / COVER -->
+    <section class="chapter hero" id="home" data-chapter="0" aria-labelledby="hero-title">
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <span class="floating-star star-a" aria-hidden="true">✦</span>
+      <span class="floating-star star-b" aria-hidden="true">✧</span>
+      <span class="floating-star star-c" aria-hidden="true">✦</span>
+      <div class="chapter-inner hero-inner">
+        <p class="eyebrow"><span></span> A LITTLE WORLD MADE FOR YOU <span></span></p>
+        <h1 id="hero-title">致我最喜欢的<br><em>宝宝</em></h1>
+        <p class="hero-subtitle">从第一次说话开始，<br>我就偷偷收藏起了关于你的心动。</p>
+        <div class="hero-art-wrap">
+          <div class="moon-halo"></div>
+          <img class="hero-art" src="../shared/assets/characters/holding-hands.webp" alt="星星小王子和月亮小公主牵着手，在星光下微笑">
+          <span class="art-sparkle sparkle-left">✧</span>
+          <span class="art-sparkle sparkle-right">♡</span>
+        </div>
+        <div class="envelope-area">
+          <button class="envelope-button" id="open-envelope" type="button" aria-expanded="false" aria-controls="welcome-note">
+            <span class="envelope-icon" aria-hidden="true"><span class="envelope-heart">♡</span></span>
+            <span class="envelope-label">拆开这封信</span>
+            <span class="envelope-hint">轻轻点一下，有惊喜</span>
+          </button>
+          <div class="welcome-note" id="welcome-note" hidden>
+            <p>宝宝，今天是我们相爱的第一个月。</p>
+            <p>我想把这段时间的开心、想念和心动，认真地装进这个小小的世界里，送给你。</p>
+            <button class="text-button" type="button" data-next="story">去看看我们的故事 <span>→</span></button>
+          </div>
+        </div>
+        <p class="scroll-cue">慢慢往下走，星星会带你找到下一页 <span>↓</span></p>
+      </div>
+    </section>
+
+    <!-- 01 / THE BEGINNING -->
+    <section class="chapter story-chapter" id="story" data-chapter="1" aria-labelledby="story-title">
+      <div class="chapter-inner">
+        <p class="eyebrow"><span></span> CHAPTER 01 · OUR BEGINNING</p>
+        <h2 id="story-title">故事从你开始，<br><em>一点一点靠近。</em></h2>
+        <p class="section-lead">有些日子我记得很清楚，因为那一天，我离你又近了一点。</p>
+
+        <div class="memory-path">
+          <article class="memory-card memory-card-one">
+            <span class="memory-date">11.17</span>
+            <span class="memory-star">✦</span>
+            <h3>第一次和你说话</h3>
+            <p>那天，我第一次和喜欢的女孩子说话。现在回头看，原来我们的故事，从这么小的一句话就开始了。</p>
+            <span class="memory-foot">THE FIRST HELLO</span>
+          </article>
+          <article class="memory-card memory-card-two">
+            <span class="memory-date">11.22</span>
+            <span class="memory-star">♡</span>
+            <h3>我们慢慢靠近</h3>
+            <p>那时你已经把我当作对象了，而我还想着，正式的表白一定要当着你的面，认真地看着你的眼睛亲口说出来。</p>
+            <span class="memory-foot">A LITTLE CLOSER</span>
+          </article>
+          <article class="memory-card memory-card-three">
+            <span class="memory-date">11.23</span>
+            <span class="memory-star">✧</span>
+            <h3>你叫我宝宝了</h3>
+            <p>你第一次这样叫我的时候，我真的好开心。一个普通的称呼，因为是你说的，就变成了我想反复珍藏的小事。</p>
+            <span class="memory-foot">MY FAVORITE NAME</span>
+          </article>
+          <article class="memory-card memory-card-four">
+            <span class="memory-date">11.26</span>
+            <span class="memory-star">✦</span>
+            <h3>原来你都记得</h3>
+            <p>原来我说过的话，你一直记在心里。那一刻我觉得，被你认真放在心上的感觉，真的好幸福。</p>
+            <span class="memory-foot">YOU REMEMBERED</span>
+          </article>
+        </div>
+        <div class="later-note">
+          <span class="later-icon">☾</span>
+          <div>
+            <span class="tiny-label">AND THEN, DAY BY DAY</span>
+            <h3>后来，越来越喜欢你。</h3>
+            <p>后来有些日子没有被我写下日期，但我知道，喜欢你的心情一直在悄悄增加。每一次聊天、每一次想念、每一次靠近，都算数。</p>
+          </div>
+        </div>
+        <button class="next-chapter" type="button" data-next="moments">继续翻开下一页 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 02 / FIRST MEETING -->
+    <section class="chapter moments-chapter" id="moments" data-chapter="2" aria-labelledby="moments-title">
+      <div class="chapter-inner">
+        <p class="eyebrow"><span></span> CHAPTER 02 · LITTLE FOREVER MOMENTS</p>
+        <h2 id="moments-title">12月4日，<br><em>我们把喜欢变成了真实。</em></h2>
+        <p class="section-lead">这一天，我们第一次牵手、第一次接吻，而我也终于当着你的面，亲口向你表白。</p>
+        <div class="date-ribbon"><span>♡</span> DECEMBER 04 · OUR SPECIAL DAY <span>♡</span></div>
+        <div class="moment-feature">
+          <div class="moment-art moment-art-hands">
+            <img src="../shared/assets/characters/holding-hands.webp" alt="星星小王子和月亮小公主第一次牵手的绘本插画">
+            <span class="art-tag">HAND IN HAND</span>
+          </div>
+          <div class="moment-copy">
+            <span class="moment-number">12.04 · 01 / THE FIRST TOUCH</span>
+            <h3>第一次牵手</h3>
+            <p>那一刻，手心里的温度变得特别真实。我想把那份心动好好记住，也想以后还能这样牵着你，走过很多很多地方。</p>
+          </div>
+        </div>
+        <div class="moment-feature moment-feature-reverse">
+          <div class="moment-art moment-art-kiss">
+            <img src="../shared/assets/characters/first-kiss.webp" alt="星星小王子和月亮小公主第一次接吻的绘本插画">
+            <span class="art-tag">OUR FIRST KISS</span>
+          </div>
+          <div class="moment-copy">
+            <span class="moment-number">12.04 · 02 / OUR FIRST KISS</span>
+            <h3>第一次接吻</h3>
+            <p>那份感觉到现在想起来都很深。不是因为发生了什么特别盛大的事，而是因为那个人是你，所以每个细节都变得珍贵。</p>
+          </div>
+        </div>
+        <div class="moment-feature moment-feature-confession">
+          <div class="moment-art moment-art-confession">
+            <img src="../shared/assets/characters/moon-hug.webp" alt="星星小王子和月亮小公主在星月下相拥的绘本插画">
+            <span class="art-tag">THE WORDS I SAID</span>
+          </div>
+          <div class="moment-copy">
+            <span class="moment-number">12.04 · 03 / MY CONFESSION</span>
+            <h3>那天，我亲口向你表白了</h3>
+            <p>11月22日，你已经把我当作对象了，而我一直想把正式的表白留到见面时。12月4日，我终于当着你的面，认真地说出了喜欢你。那一天的牵手、亲吻，还有亲口说出心意的瞬间，我都会一直记得。</p>
+          </div>
+        </div>
+        <div class="soft-quote">“我想把和你在一起的每一个瞬间，<br>都好好收藏起来。”</div>
+        <button class="next-chapter" type="button" data-next="distance">去星星那边看看 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 03 / DISTANCE AND INTERACTION -->
+    <section class="chapter distance-chapter" id="distance" data-chapter="3" aria-labelledby="distance-title">
+      <div class="chapter-inner">
+        <p class="eyebrow"><span></span> CHAPTER 03 · ACROSS THE STARS</p>
+        <h2 id="distance-title">虽然隔着距离，<br><em>我还是想靠近你。</em></h2>
+        <p class="section-lead">两颗小星球住着两个人，但它们之间一直有一条亮亮的心愿轨道。</p>
+        <div class="galaxy-scene" id="galaxy-scene">
+          <div class="planet planet-boy">
+            <span class="planet-ring"></span>
+            <span class="planet-emoji">⭐</span>
+            <span class="planet-name">星星小王子</span>
+          </div>
+          <div class="heart-bridge"><span>♡</span><i></i></div>
+          <div class="planet planet-girl">
+            <span class="planet-ring"></span>
+            <span class="planet-emoji">🌙</span>
+            <span class="planet-name">月亮小公主</span>
+          </div>
+          <div class="galaxy-caption">不同的地方，同一份想念。</div>
+          <img class="galaxy-couple" src="../shared/assets/characters/moon-hug.webp" alt="星星小王子和月亮小公主在月亮旁拥抱">
+        </div>
+        <div class="wish-intro">
+          <span class="tiny-label">FIVE LITTLE STARS FOR YOU</span>
+          <h3>点亮五颗星星，<br>收下我藏起来的话。</h3>
+        </div>
+        <div class="star-grid" id="star-grid">
+          <button class="wish-star" type="button" data-message="谢谢你走进我的生活，让普通的日子也有了期待。"><span>✦</span><small>01</small></button>
+          <button class="wish-star" type="button" data-message="你叫我宝宝的那一刻，我真的开心了好久。"><span>✧</span><small>02</small></button>
+          <button class="wish-star" type="button" data-message="我会认真听你分享生活里的小事，因为那是你的世界。"><span>✦</span><small>03</small></button>
+          <button class="wish-star" type="button" data-message="我想珍惜和你相处的每一秒，也想把以后许多普通的日子过成回忆。"><span>✧</span><small>04</small></button>
+          <button class="wish-star" type="button" data-message="下一次见面，我想先好好抱抱你，再牵着你的手慢慢走。"><span>♡</span><small>05</small></button>
+        </div>
+        <div class="wish-message" id="wish-message" aria-live="polite">点一颗星星，看看里面藏着什么。</div>
+        <div class="hug-card">
+          <div class="hug-art"><img src="../shared/assets/characters/moon-hug.webp" alt="两个小人拥抱的水彩插画"></div>
+          <div class="hug-copy">
+            <span class="tiny-label">A HUG FROM FAR AWAY</span>
+            <h3>现在，给你一个抱抱。</h3>
+            <p>虽然这一刻不能真的抱住你，但我的想念可以先抵达。</p>
+            <button class="hug-button" id="hug-button" type="button">接收隔空抱抱 ♡</button>
+          </div>
+          <div class="hug-result" id="hug-result" aria-live="polite" hidden>抱紧一点，再久一点。<span>♡</span></div>
+        </div>
+        <button class="next-chapter" type="button" data-next="letter">还有一封信想给你 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 04 / LETTER -->
+    <section class="chapter letter-chapter" id="letter" data-chapter="4" aria-labelledby="letter-title">
+      <div class="chapter-inner letter-inner">
+        <p class="eyebrow"><span></span> CHAPTER 04 · A LETTER FOR YOU</p>
+        <h2 id="letter-title">宝宝，<br><em>有些话想认真告诉你。</em></h2>
+        <div class="letter-paper">
+          <div class="letter-stamp">♡</div>
+          <p class="letter-greeting">亲爱的宝宝：</p>
+          <p>不知不觉，我们已经一起走过第一个月了。</p>
+          <p>从 11 月 17 日第一次和你说话，到后来一点一点靠近，再到你叫我宝宝、记得我说过的话，我发现自己越来越喜欢你。</p>
+          <p>12月4日，我们第一次牵手、第一次接吻。那天的感觉我一直记得很深，也记得自己终于当着你的面亲口表白。每次想起那一天，都会觉得，能遇见你真的很好。</p>
+          <p>我知道我们现在隔着距离，所以更想珍惜每一次聊天、每一次见面，还有和你分享的每一件小事。好想一直陪着你，也想把未来许多平凡的日子，都过成我们自己的小小纪念日。</p>
+          <p class="letter-emphasis">12月4日，我没有把那句喜欢只留在聊天框里。我当着你的面，亲口向你表白了。谢谢你听我认真说出这份心意，也谢谢你回应我的喜欢，走进我的生活。</p>
+          <p>谢谢你成为我的宝宝。第一个月快乐，往后的故事，也请多多指教。</p>
+          <p class="letter-sign">一直很喜欢你的<br><strong>星星小王子</strong> <span>♡</span></p>
+        </div>
+        <section class="voice-letter" id="voice-letter" aria-labelledby="voice-letter-title" hidden>
+          <div class="voice-letter-heading">
+            <span class="voice-icon" aria-hidden="true">♫</span>
+            <div>
+              <h3 id="voice-letter-title">一封只念给你听的信</h3>
+              <p id="voice-letter-copy">宝宝，戴上耳机，点一下播放。有些话，我想亲口说给你听。</p>
+            </div>
+          </div>
+          <div class="voice-player" id="voice-player">
+            <audio class="voice-media" id="voice-media" preload="metadata" aria-hidden="true"></audio>
+            <div class="voice-controls">
+              <button class="voice-play-button" id="voice-toggle" type="button" aria-label="播放语音信">
+                <svg class="voice-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4a1 1 0 0 0 1.53.85l9.4-6.2a1 1 0 0 0 0-1.7l-9.4-6.2a1 1 0 0 0-1.53.85Z"/></svg>
+                <svg class="voice-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+              </button>
+              <div class="voice-track">
+                <input id="voice-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="语音信播放进度" aria-valuetext="尚未播放">
+                <div class="voice-time">
+                  <span id="voice-current">00:00</span>
+                  <span id="voice-duration">00:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <button class="next-chapter" type="button" data-next="promise">去看看我们的下一站 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 05 / FUTURE -->
+    <section class="chapter future-chapter" id="promise" data-chapter="5" aria-labelledby="promise-title">
+      <div class="future-moon-glow" aria-hidden="true"></div>
+      <div class="chapter-inner future-inner">
+        <p class="eyebrow"><span></span> CHAPTER 05 · TO BE CONTINUED</p>
+        <h2 id="promise-title">故事还很长，<br><em>我们慢慢写。</em></h2>
+        <div class="future-art">
+          <img src="../shared/assets/characters/moon-hug.webp" alt="星星小王子和月亮小公主坐在月亮旁相拥">
+        </div>
+        <div class="promise-list">
+          <div><span>✦</span> 想认真听你分享每一天。</div>
+          <div><span>✦</span> 想在下一次见面时，继续牵着你的手。</div>
+          <div><span>✦</span> 想继续认真地喜欢你，也让你一直感受到这份喜欢。</div>
+          <div><span>✦</span> 想珍惜和宝宝在一起的每一秒。</div>
+        </div>
+        <div class="final-message">
+          <p>一个月快乐，我的宝宝。</p>
+          <h3>愿下一次抬头看见星星时，<br>我们已经又靠近了一点。</h3>
+          <span class="forever-mark">♡</span>
+        </div>
+        <button class="final-button" id="final-button" type="button">收下这颗星星 <span>✦</span></button>
+        <div class="final-reveal" id="final-reveal" hidden>
+          <div class="final-heart">♡</div>
+          <p>这颗星星的名字叫「以后」。</p>
+          <p>想和你一起，把它慢慢点亮。</p>
+          <strong>Love you, my baby.</strong>
+        </div>
+        <a class="back-to-start" href="#home">↺ 再从故事的开始看一遍</a>
+        <p class="made-with-love">MADE WITH LOVE · JUST FOR YOU</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="chapter-nav" aria-label="章节导航" aria-hidden="true" inert>
+    <button type="button" class="nav-dot active" data-target="home" aria-label="首页" aria-current="step"></button>
+    <button type="button" class="nav-dot" data-target="story" aria-label="故事的开始"></button>
+    <button type="button" class="nav-dot" data-target="moments" aria-label="心动瞬间"></button>
+    <button type="button" class="nav-dot" data-target="distance" aria-label="星星之间"></button>
+    <button type="button" class="nav-dot" data-target="letter" aria-label="给你的信"></button>
+    <button type="button" class="nav-dot" data-target="promise" aria-label="未来约定"></button>
+    <span class="nav-label" id="nav-label">邮局</span>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true" inert></div>
+</body>
+</html>

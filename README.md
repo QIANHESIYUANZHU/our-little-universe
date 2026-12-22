@@ -4,6 +4,36 @@
 
 线上地址：<https://qianhesiyuanzhu.github.io/our-little-universe/>
 
+目前五件作品全部放在这一个公开仓库里。总入口把“月亮邮局”的两个版本合并为一个入口，因此目录里共有四件收藏：
+
+```text
+our-little-universe/
+├─ index.html                 # 月夜信件陈列室总入口
+├─ catalog.json               # 作品目录
+├─ days-and-seas/             # 晨昏与山海
+├─ little-sleeper/            # 小懒虫
+├─ starlight-letter/          # 星光情书
+├─ love-anniversary/          # 月亮邮局
+├─ moon-post-office/          # 月亮邮局 · 珍藏页
+├─ moon-post-office.html      # 月亮邮局随机入口
+└─ shared/
+   ├─ audio/love.m4a          # 两个月亮页面共用的唯一语音文件
+   └─ assets/characters/      # 两个月亮页面和总入口共用的角色插画
+```
+
+两个月亮页面以前各自维护一份完全相同的录音和插画，现在都改为读取 `shared/` 里的同一份文件。以后替换 `shared/audio/love.m4a` 后，两封语音信会同时更新，不需要在两个目录各放一份。
+
+原来的 `love-anniversary` 和 `moon-post-office` 独立仓库只作为迁移来源，现已设为私有。这个统一仓库是唯一需要维护和公开访问的版本。
+
+## 月亮邮局的唯一入口
+
+总入口目录中只保留一条“月亮邮局”记录，点击后先打开 `moon-post-office.html`。这个轻量入口页不保存偏好，也不加载背景音乐；每次打开都会用 `window.crypto.getRandomValues()` 重新随机选择：
+
+- `love-anniversary/`：月亮邮局的 Web Audio 实时配乐版本。
+- `moon-post-office/`：带原创 WAV 配乐的珍藏页版本。
+
+随机入口会在约 260 毫秒后直接跳转，因此日常只会看到“月亮邮局”这一个作品条目。两个版本仍然分别保留完整页面和独立密码门，方便继续修改；如果以后希望调整选项或比例，只需编辑 `moon-post-office.html` 里的 `destinations`。
+
 ## 如何新增一件作品
 
 作品数量没有写在页面代码里。总入口只读取 `catalog.json`，因此以后增加第六件、第十件或更多作品时，不需要修改 `index.html`、`styles.css` 或 `app.js`。
@@ -56,7 +86,7 @@ our-little-universe/
   },
   "preview": {
     "motif": "heart",
-    "cover": "./assets/my-new-cover.webp"
+    "cover": "./my-new-story/cover.webp"
   }
 }
 ```
@@ -76,19 +106,22 @@ our-little-universe/
 
 `cover` 一旦填写且能正常加载，就一定优先于场景图案。推荐使用竖版或方形插画，页面会自动居中裁切；它只作为目录预览，不会改变作品页面本身。
 
-### 链接其他仓库里的页面
+### 组织素材
 
-已经部署在别处的页面不必搬进来，直接把 `url` 写成完整网址：
+默认把页面自己的图片、样式、脚本和音乐放在作品文件夹内，例如：
 
-```json
-{
-  "id": "another-place",
-  "title": "另一颗小星球",
-  "url": "https://example.github.io/another-story/"
-}
+```text
+my-new-story/
+├─ index.html
+├─ styles.css
+├─ script.js
+└─ assets/
+   └─ cover.webp
 ```
 
-当前“月亮邮局”两件作品就是这样接入的，原有仓库和旧地址都不受影响。
+只有确认多个页面会使用完全相同的文件时，才把它放进仓库根目录的 `shared/`，然后从页面里用 `../shared/...` 引用。不要为共用文件在各个作品目录里分别保留副本。
+
+`url` 仍然兼容完整的外部网址，但当前五件作品已经全部本地化，日常新增作品也建议直接放进本仓库。
 
 ## 页面边界
 
@@ -102,10 +135,12 @@ our-little-universe/
 页面通过 `fetch()` 读取目录，建议使用本地静态服务器，而不是直接双击 HTML：
 
 ```powershell
-python -m http.server 8795 --bind 127.0.0.1 --directory .\our-little-universe
+python -m http.server 8795 --bind 127.0.0.1 --directory .
 ```
 
 然后打开 <http://127.0.0.1:8795/>。
+
+这个命令需要在 `our-little-universe` 仓库根目录执行。总入口、密码门、背景音乐、语音播放器以及旧页面的所有相对路径都能通过同一个服务器完整验证。
 
 ## 发布到 GitHub Pages
 

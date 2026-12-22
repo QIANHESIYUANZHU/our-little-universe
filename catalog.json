@@ -65,9 +65,9 @@
     {
       "id": "love-anniversary",
       "title": "月亮邮局",
-      "tagline": "写给宝宝的第一个月",
-      "description": "从第一次说话开始，把每一次靠近和怦然心动，收进星星小王子与月亮小公主的绘本故事里。",
-      "url": "https://qianhesiyuanzhu.github.io/love-anniversary/",
+      "tagline": "每次推门，都会遇见一种月光",
+      "description": "从第一次说话开始，把每一次靠近和怦然心动收进绘本里。每次推门，都会随机遇见两封月光信中的一封。",
+      "url": "./moon-post-office.html",
       "theme": {
         "ambient": "#68467d",
         "accent": "#e8acc7",
@@ -78,26 +78,7 @@
       },
       "preview": {
         "motif": "moon",
-        "cover": "./assets/moon-hug.webp"
-      }
-    },
-    {
-      "id": "moon-post-office",
-      "title": "月亮邮局 · 珍藏页",
-      "tagline": "有月光，也有想亲口说给你的话",
-      "description": "让音乐、语音和星星小王子一起，陪宝宝慢慢读完这封写在月光里的信。",
-      "url": "https://qianhesiyuanzhu.github.io/moon-post-office/",
-      "theme": {
-        "ambient": "#5a3d72",
-        "accent": "#f0c77a",
-        "accent2": "#d9a6d7",
-        "ink": "#fff5e8",
-        "sky": "#fff6ed",
-        "sky2": "#e8dcff"
-      },
-      "preview": {
-        "motif": "music",
-        "cover": "./assets/holding-hands.webp"
+        "cover": "./shared/assets/characters/moon-hug.webp"
       }
     }
   ]
