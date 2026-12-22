@@ -1,0 +1,104 @@
+{
+  "site": {
+    "title": "我们的小宇宙",
+    "subtitle": "每一页，都是想写给宝宝的话。",
+    "footer": "MADE WITH LOVE · FOR MY FAVORITE PERSON"
+  },
+  "items": [
+    {
+      "id": "days-and-seas",
+      "title": "晨昏与山海",
+      "tagline": "想轻轻揽你入怀",
+      "description": "从晨曦微露到暮色沉沉，把想陪宝宝走过的漫长岁月，写成一首很轻、很慢的诗。",
+      "url": "./days-and-seas/",
+      "theme": {
+        "ambient": "#7d4c50",
+        "accent": "#f1c2a8",
+        "accent2": "#dc978b",
+        "ink": "#45302c",
+        "sky": "#f9e5d6",
+        "sky2": "#edc2b8"
+      },
+      "preview": {
+        "motif": "sunrise",
+        "cover": ""
+      }
+    },
+    {
+      "id": "little-sleeper",
+      "title": "小懒虫",
+      "tagline": "今天也要睡到自然醒呀",
+      "description": "泡泡、星光和软绵绵的梦。轻轻点一下，把一句晚安变成只属于小懒虫的粉色宇宙。",
+      "url": "./little-sleeper/",
+      "theme": {
+        "ambient": "#5650a6",
+        "accent": "#f39ed2",
+        "accent2": "#a8c9ff",
+        "ink": "#534679",
+        "sky": "#c8c3ff",
+        "sky2": "#c7ebff"
+      },
+      "preview": {
+        "motif": "cloud",
+        "cover": ""
+      }
+    },
+    {
+      "id": "starlight-letter",
+      "title": "星光情书",
+      "tagline": "宝宝是大好人",
+      "description": "四句认真说出口的真心话，一封藏在红心与星河里的长信。越过漫长星光，也要把心意交到你手里。",
+      "url": "./starlight-letter/",
+      "theme": {
+        "ambient": "#5a1728",
+        "accent": "#ff7668",
+        "accent2": "#efbd78",
+        "ink": "#ffe8d9",
+        "sky": "#120d19",
+        "sky2": "#2b111b"
+      },
+      "preview": {
+        "motif": "heart",
+        "cover": ""
+      }
+    },
+    {
+      "id": "love-anniversary",
+      "title": "月亮邮局",
+      "tagline": "写给宝宝的第一个月",
+      "description": "从第一次说话开始，把每一次靠近和怦然心动，收进星星小王子与月亮小公主的绘本故事里。",
+      "url": "https://qianhesiyuanzhu.github.io/love-anniversary/",
+      "theme": {
+        "ambient": "#68467d",
+        "accent": "#e8acc7",
+        "accent2": "#c9b4ed",
+        "ink": "#fff3fb",
+        "sky": "#fff0ef",
+        "sky2": "#eae0ff"
+      },
+      "preview": {
+        "motif": "moon",
+        "cover": "./assets/moon-hug.webp"
+      }
+    },
+    {
+      "id": "moon-post-office",
+      "title": "月亮邮局 · 珍藏页",
+      "tagline": "有月光，也有想亲口说给你的话",
+      "description": "让音乐、语音和星星小王子一起，陪宝宝慢慢读完这封写在月光里的信。",
+      "url": "https://qianhesiyuanzhu.github.io/moon-post-office/",
+      "theme": {
+        "ambient": "#5a3d72",
+        "accent": "#f0c77a",
+        "accent2": "#d9a6d7",
+        "ink": "#fff5e8",
+        "sky": "#fff6ed",
+        "sky2": "#e8dcff"
+      },
+      "preview": {
+        "motif": "music",
+        "cover": "./assets/holding-hands.webp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小懒虫</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    background: linear-gradient(135deg, #ffe3f1, #e6dbff, #d5f2ff, #ffeaf6, #e3d9ff);
+    background-size: 400% 400%;
+    animation: bgShift 22s ease-in-out infinite;
+  }
+
+  @keyframes bgShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+
+  /* ===== 背景气泡 ===== */
+  .bubbles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bubble {
+    position: absolute;
+    bottom: -80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%,
+                rgba(255,255,255,.95), rgba(255,255,255,.15) 70%);
+    box-shadow: inset 0 0 12px rgba(255,255,255,.7);
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise {
+    0%   { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+    10%  { opacity: .85; }
+    90%  { opacity: .5; }
+    100% { transform: translate3d(40px, -115vh, 0) scale(1.1); opacity: 0; }
+  }
+
+  /* ===== 背景星光 ===== */
+  .sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sparkle {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px 3px rgba(255, 255, 255, .85);
+    animation: twinkle ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: .1;  scale: .5; }
+    50%      { opacity: .95; scale: 1.4; }
+  }
+
+  /* ===== 主体舞台 ===== */
+  .stage {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    text-align: center;
+    animation: stageIn 1.1s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  @keyframes stageIn {
+    from { opacity: 0; transform: translateY(28px) scale(.94); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .title-wrap { position: relative; display: inline-block; }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(4px, 2vw, 26px);
+  }
+
+  /* ===== 单个文字 ===== */
+  .char {
+    display: inline-block;
+    font-size: clamp(2.6rem, 15vw, 8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: .02em;
+    background: linear-gradient(165deg,
+                #ffffff 0%, #ffd3ea 28%, #ff8fc7 58%, #b18cff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 5px 8px rgba(170, 90, 190, .30))
+            drop-shadow(0 0 26px rgba(255, 150, 210, .60));
+    animation: floaty 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.4s);
+    transition: scale .35s cubic-bezier(.34, 1.56, .64, 1),
+                filter .35s ease;
+    cursor: default;
+    user-select: none;
+  }
+
+  @keyframes floaty {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -18px; }
+  }
+
+  .char:hover {
+    scale: 1.2;
+    filter: drop-shadow(0 8px 12px rgba(170, 90, 190, .45))
+            drop-shadow(0 0 40px rgba(255, 130, 200, .95));
+  }
+
+  /* ===== 睡觉小彩蛋 Zzz ===== */
+  .zzz {
+    position: absolute;
+    top: -.15em;
+    right: -1.1em;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+  }
+
+  .zzz span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    font-size: clamp(.9rem, 3vw, 1.5rem);
+    font-weight: 800;
+    color: #b18cff;
+    opacity: 0;
+    animation: zzzUp 3.2s ease-in-out infinite;
+  }
+
+  .zzz span:nth-child(2) { animation-delay: 1.05s; }
+  .zzz span:nth-child(3) { animation-delay: 2.1s; }
+
+  @keyframes zzzUp {
+    0%   { opacity: 0;   translate: 0 6px;   scale: .5; }
+    25%  { opacity: .95; }
+    100% { opacity: 0;   translate: 26px -52px; scale: 1.25; }
+  }
+
+  /* ===== 副标题 ===== */
+  .subtitle {
+    margin-top: clamp(20px, 4vh, 40px);
+    font-size: clamp(.82rem, 2.8vw, 1.1rem);
+    letter-spacing: .32em;
+    text-indent: .32em;
+    color: #8a6ba8;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .9);
+    animation: fadeUp 1.2s .5s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* 副标题下的小装饰线 */
+  .rule {
+    width: min(62%, 320px);
+    height: 2px;
+    margin: clamp(12px, 2.4vh, 22px) auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg,
+                transparent, #ff9ecf, #b18cff, transparent);
+    opacity: .8;
+    animation: fadeUp 1.2s .7s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <main class="stage">
+    <div class="title-wrap">
+      <h1 class="title" aria-label="小懒虫">
+        <span class="char" style="--i:0" aria-hidden="true">小</span>
+        <span class="char" style="--i:1" aria-hidden="true">懒</span>
+        <span class="char" style="--i:2" aria-hidden="true">虫</span>
+      </h1>
+      <div class="zzz" aria-hidden="true">
+        <span>z</span><span>z</span><span>z</span>
+      </div>
+    </div>
+
+    <div class="rule" aria-hidden="true"></div>
+    <p class="subtitle">今天也要睡到自然醒呀</p>
+  </main>
+
+<script>
+  // 生成漂浮气泡
+  (function () {
+    const box = document.getElementById('bubbles');
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 26; i++) {
+      const b = document.createElement('span');
+      b.className = 'bubble';
+      const size = 6 + Math.random() * 26;
+      b.style.width = b.style.height = size.toFixed(1) + 'px';
+      b.style.left = (Math.random() * 100).toFixed(2) + '%';
+      b.style.animationDuration = (11 + Math.random() * 15).toFixed(1) + 's';
+      b.style.animationDelay = (-Math.random() * 24).toFixed(1) + 's';
+      b.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+      frag.appendChild(b);
+    }
+    box.appendChild(frag);
+  })();
+
+  // 生成闪烁星光
+  (function () {
+    const box = document.getElementById('sparkles');
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 46; i++) {
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      const size = 2 + Math.random() * 4;
+      s.style.width = s.style.height = size.toFixed(1) + 'px';
+      s.style.left = (Math.random() * 100).toFixed(2) + '%';
+      s.style.top = (Math.random() * 100).toFixed(2) + '%';
+      s.style.animationDuration = (2 + Math.random() * 3).toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random() * 5).toFixed(1) + 's';
+      frag.appendChild(s);
+    }
+    box.appendChild(frag);
+  })();
+
+  // 点击文字时迸发小心心
+  document.querySelectorAll('.char').forEach(function (el) {
+    el.addEventListener('click', function () {
+      const rect = el.getBoundingClientRect();
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement('span');
+        p.textContent = ['✨', '💗', '⭐', '💫'][i % 4];
+        p.style.cssText =
+          'position:fixed;left:' + (rect.left + rect.width / 2) + 'px;' +
+          'top:' + (rect.top + rect.height / 2) + 'px;' +
+          'font-size:' + (12 + Math.random() * 12) + 'px;' +
+          'pointer-events:none;z-index:99;transition:transform .9s ease-out,opacity .9s ease-out;';
+        document.body.appendChild(p);
+        requestAnimationFrame(function () {
+          p.style.transform =
+            'translate(' + ((Math.random() - .5) * 160) + 'px,' +
+            ((Math.random() - .9) * 160) + 'px) rotate(' +
+            ((Math.random() - .5) * 360) + 'deg) scale(.4)';
+          p.style.opacity = '0';
+        });
+        setTimeout(function () { p.remove(); }, 950);
+      }
+    });
+  });
+</script>
+</body>
+</html>

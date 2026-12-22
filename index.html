@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120f1b">
+  <meta name="description" content="我们的小宇宙——把写给宝宝的话，一件一件珍藏在这里。">
+  <title>我们的小宇宙</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#collection-list">直接浏览作品目录</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="star-field" id="star-field"></div>
+    <div class="aurora aurora--one"></div>
+    <div class="aurora aurora--two"></div>
+    <div class="horizon-glow"></div>
+  </div>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="我们的小宇宙，返回首页">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" role="img">
+            <path d="M27.7 7.1c-6.7.9-11.9 6.5-11.9 13.4 0 7.4 6 13.5 13.5 13.5 1.1 0 2.2-.1 3.2-.4-2.1 3-5.5 5.4-9.8 6.3C12.8 41.6 3.3 33.2 2 23.1 5.9 24.8 10.5 25 15 23.4c8.8-3.1 13.2-10.6 12.7-16.3Z"/>
+            <circle cx="18.2" cy="13.1" r="1.6"/>
+            <path d="m19.2 23.5.8 2.2 2.3.1-1.8 1.5.6 2.2-1.9-1.3-2 1.2.7-2.2-1.7-1.5 2.3-.1.7-2.1Z"/>
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">OUR LITTLE UNIVERSE</span>
+          <span class="brand__sub">private collection</span>
+        </span>
+      </a>
+
+      <div class="topbar__note" aria-hidden="true">
+        <span class="topbar__line"></span>
+        <span>只把星光留给你</span>
+        <span class="topbar__star">✦</span>
+      </div>
+    </header>
+
+    <main class="showcase" aria-busy="true" id="showcase">
+      <section class="memory-pane" aria-labelledby="memory-heading">
+        <div class="memory-pane__heading">
+          <div>
+            <p class="eyebrow">MEMORY WINDOW</p>
+            <h2 id="memory-heading">月夜记忆窗</h2>
+          </div>
+          <span class="memory-pane__count" id="preview-counter">正在寻找星星…</span>
+        </div>
+
+        <div class="memory-window" id="memory-window">
+          <div class="memory-window__sky" aria-hidden="true">
+            <span class="sky-star sky-star--a">✦</span>
+            <span class="sky-star sky-star--b">·</span>
+            <span class="sky-star sky-star--c">✧</span>
+            <span class="sky-star sky-star--d">·</span>
+          </div>
+          <div class="memory-visual" id="memory-visual" data-motif="">
+            <div class="motif" id="motif" aria-hidden="true"></div>
+            <img class="memory-cover" id="memory-cover" alt="" decoding="async">
+            <div class="visual-vignette" aria-hidden="true"></div>
+          </div>
+          <div class="memory-window__shine" aria-hidden="true"></div>
+          <div class="memory-window__frame" aria-hidden="true"></div>
+          <div class="memory-window__seal" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="21"/>
+              <path d="M29.9 12.9a11.4 11.4 0 1 0 5.2 19.3 9.7 9.7 0 1 1-5.2-19.3Z"/>
+              <path d="m17.1 24 .7 2.1 2.2.1-1.7 1.4.6 2.1-1.8-1.2-1.9 1.2.6-2.1-1.6-1.5 2.2-.1.7-2Z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="preview-copy" aria-live="polite" aria-atomic="true">
+          <div class="preview-copy__meta">
+            <span id="preview-index">01</span>
+            <span class="preview-copy__rule"></span>
+            <span>此刻陈列</span>
+          </div>
+          <h3 id="preview-title">给宝宝的每一页</h3>
+          <p id="preview-description">那些认真写下的字、做过的梦和藏不住的爱意，都被收进这间只为你亮灯的小小陈列室。</p>
+          <span class="preview-copy__tagline" id="preview-tagline">to my favorite person</span>
+        </div>
+
+        <p class="window-caption">
+          <span aria-hidden="true">✦</span>
+          每一扇窗后面，都是一段只想讲给宝宝听的话
+          <span aria-hidden="true">✦</span>
+        </p>
+      </section>
+
+      <header class="hero" aria-labelledby="site-title">
+          <div class="hero__ornament" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 68 34">
+              <path d="M34 3.3 37 11l8.3.3-6.5 5.2 2.3 8-7.1-4.7-7.1 4.7 2.3-8-6.5-5.2 8.3-.3L34 3.3Z"/>
+              <path d="M17 23.8 24.8 17M43.2 17 51 23.8M6 29h12M50 29h12"/>
+            </svg>
+            <span></span>
+          </div>
+          <p class="eyebrow eyebrow--warm">A LETTERBOX FOR YOU</p>
+          <h1 id="site-title">我们的小宇宙</h1>
+          <p class="hero__subtitle" id="site-subtitle">每一页，都是想写给宝宝的话。</p>
+          <div class="hero__foot">
+            <span class="hero__line"></span>
+            <span class="hero__heart" aria-hidden="true">♡</span>
+            <span>慢慢看，不着急</span>
+            <span class="hero__line"></span>
+          </div>
+      </header>
+
+      <section class="catalog" id="catalog" aria-label="作品目录" aria-live="polite">
+          <div class="catalog__heading">
+            <div>
+              <p class="eyebrow">THE COLLECTION</p>
+              <h2>写给你的收藏</h2>
+            </div>
+            <span class="catalog__total" id="catalog-total">正在整理…</span>
+          </div>
+
+          <div class="catalog__status" id="catalog-status">
+            <span class="loader" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>正在展开我们的收藏…</span>
+          </div>
+
+          <nav class="entry-list" id="collection-list" aria-label="作品目录"></nav>
+
+          <div class="catalog__error" id="catalog-error" role="alert" hidden>
+            <span class="catalog__error-mark" aria-hidden="true">✦</span>
+            <div>
+              <strong>有一页暂时藏进了云里</strong>
+              <p>作品目录没能加载出来，请稍后再试一次。</p>
+            </div>
+            <button type="button" id="retry-button">再试一次</button>
+          </div>
+      </section>
+
+      <footer class="footer">
+        <p id="site-footer">MADE WITH LOVE · FOR MY FAVORITE PERSON</p>
+        <span aria-hidden="true">est. in our little universe</span>
+      </footer>
+    </main>
+  </div>
+
+  <noscript>
+    <div class="noscript-card">
+      <strong>请启用 JavaScript 打开完整目录。</strong>
+      <p>也可以直接进入这些已经准备好的页面：</p>
+      <a href="./days-and-seas/">晨昏与山海</a>
+      <a href="./little-sleeper/">小懒虫</a>
+      <a href="./starlight-letter/">星光情书</a>
+      <a href="https://qianhesiyuanzhu.github.io/love-anniversary/">月亮邮局</a>
+      <a href="https://qianhesiyuanzhu.github.io/moon-post-office/">月亮邮局 · 珍藏页</a>
+    </div>
+  </noscript>
+</body>
+</html>
